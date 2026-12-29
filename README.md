@@ -2,10 +2,15 @@
 
 Part-time shift work in Peshawar, with the pay shown upfront.
 
-This repository holds two versions of the same final year project. `v1.0` is the MERN application
-submitted to the university. The `v2` branch is a rebuild: PostgreSQL in place of MongoDB, the
-rules moved out of JavaScript and into the database, a new design, and an AI matching layer to
-come.
+**[Open the live site](https://final-year-project-m1uy.vercel.app)** (sample data, work in progress)
+
+React · Vite · PostgreSQL (Neon) · Prisma · Vercel serverless functions
+
+This repository holds two versions of the same final year project. The tag
+[`v1.0`](https://github.com/codingnewbie31/Final-Year-Project/tree/v1.0) is the MERN application
+submitted to the university, graded A. The `v2` branch is a rebuild: PostgreSQL in place of MongoDB,
+the rules moved out of JavaScript and into the database, a new design, and an AI matching layer
+planned next.
 
 ---
 
@@ -58,8 +63,8 @@ Rs 20,000 a month means something very different at 10 hours a week than at 50.
 | Duplicate applications | nothing stopped them | unique index refuses them |
 | Employer statistics | a counter column that could drift | counted live with `GROUP BY` |
 | Skills | free text on each document | shared `skills` table, ready for matching |
-| Sessions | one 60-day JWT in `localStorage` | short access token plus a revocable refresh token *(in progress)* |
-| Security middleware | registered **after** the routes, so it never ran | ordered correctly *(in progress)* |
+| Sessions | one 60-day JWT in `localStorage` | short access token plus a revocable refresh token *(planned)* |
+| Security middleware | registered **after** the routes, so it never ran | ordered correctly *(planned)* |
 | Times | naive timestamps | `timestamptz`, so every client reads the same instant |
 
 ## Architecture
@@ -91,9 +96,11 @@ npm run dev               # api on :3001, site on :5173
 Useful checks:
 
 ```bash
-npm run db:checks         # every rule should be refused
-npm run db:queries        # the five queries the product is built on
+npm run db:checks         # tries to break each rule; all six attempts should be refused
+npm run db:queries        # five example queries, printed as tables
 ```
+
+Both run inside a transaction that is rolled back, so they leave nothing behind.
 
 ## What is built
 
@@ -115,4 +122,4 @@ Frontend/     v1, same
 
 ---
 
-A final year project by Danyal Fayaz. v1 was graded A; v2 is the rebuild.
+A final year project by [Danyal Fayaz](https://github.com/codingnewbie31).

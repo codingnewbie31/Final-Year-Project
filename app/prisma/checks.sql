@@ -1,6 +1,6 @@
 -- Proof that the rules hold in the database, not just in the API.
 -- Every block below should FAIL. Run with:
---   psql "$DATABASE_URL" -f prisma/checks.sql
+--   npm run db:checks
 
 \set ON_ERROR_STOP off
 \echo '--- 1. a shift with no pay is rejected'

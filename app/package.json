@@ -15,8 +15,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db execute --file prisma/seed.sql --schema prisma/schema.prisma",
-    "db:checks": "prisma db execute --file prisma/checks.sql --schema prisma/schema.prisma",
-    "db:queries": "prisma db execute --file prisma/queries.sql --schema prisma/schema.prisma"
+    "db:checks": "node prisma/run-sql.js checks",
+    "db:queries": "node prisma/run-sql.js queries"
   },
   "dependencies": {
     "pg": "8.13.1",

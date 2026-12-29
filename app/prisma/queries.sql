@@ -31,6 +31,8 @@ WITH hourly AS (
          CASE s."payUnit"
            WHEN 'HOURLY'    THEN s."payAmount"
            WHEN 'DAILY'     THEN s."payAmount" / 8
+           WHEN 'WEEKLY'    THEN s."payAmount" / COALESCE(s."hoursPerWeek", 40)
+           WHEN 'MONTHLY'   THEN s."payAmount" / (COALESCE(s."hoursPerWeek", 40) * 4.345)
            WHEN 'PER_SHIFT' THEN s."payAmount"
              / GREATEST(EXTRACT(EPOCH FROM (s."endsAt" - s."startsAt")) / 3600, 1)
          END AS rate
@@ -51,17 +53,28 @@ GROUP BY this.rate;
 
 \echo ''
 \echo '=== 4. Shifts that fit Ali''s free hours'
+-- Free hours are kept in local time and shifts as exact instants, so shifts are
+-- turned into Peshawar time first. The end is start plus length, which keeps a
+-- shift that runs past midnight from looking as though it ends early.
+WITH local_shifts AS (
+  SELECT s.*,
+         s."startsAt" AT TIME ZONE 'Asia/Karachi' AS starts,
+         s."endsAt"   AT TIME ZONE 'Asia/Karachi' AS ends,
+         EXTRACT(EPOCH FROM (s."startsAt" AT TIME ZONE 'Asia/Karachi')::time) / 60 AS start_minute,
+         EXTRACT(EPOCH FROM (s."endsAt" - s."startsAt")) / 60 AS minutes
+  FROM shifts s
+)
 SELECT s.title, b.name AS business,
-       to_char(s."startsAt", 'Dy HH24:MI') || ' to ' || to_char(s."endsAt", 'HH24:MI') AS window,
+       to_char(s.starts, 'Dy HH24:MI') || ' to ' || to_char(s.ends, 'HH24:MI') AS window,
        s."payAmount" AS pay
-FROM shifts s
+FROM local_shifts s
 JOIN businesses b ON b.id = s."businessId"
 JOIN seeker_profiles sp ON sp."userId" = 'usr_seek_ali'
 JOIN availability_slots a
   ON a."seekerId" = sp.id
- AND a.weekday = upper(to_char(s."startsAt", 'Dy'))::"Weekday"
- AND a."startMinute" <= (EXTRACT(HOUR FROM s."startsAt") * 60 + EXTRACT(MINUTE FROM s."startsAt"))
- AND a."endMinute"   >= (EXTRACT(HOUR FROM s."endsAt")   * 60 + EXTRACT(MINUTE FROM s."endsAt"))
+ AND a.weekday = upper(to_char(s.starts, 'Dy'))::"Weekday"
+ AND a."startMinute" <= s.start_minute
+ AND a."endMinute"   >= s.start_minute + s.minutes
 WHERE s.status = 'OPEN' AND s."startsAt" > now()
 ORDER BY s."startsAt";
 
