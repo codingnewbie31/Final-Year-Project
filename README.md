@@ -123,3 +123,4 @@ Frontend/     v1, same
 ---
 
 A final year project by [Danyal Fayaz](https://github.com/codingnewbie31).
+v1 was built by a team of three, which I led. v2 is my own rebuild.
