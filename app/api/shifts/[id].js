@@ -30,11 +30,13 @@ export default handler(async (req, res) => {
 
   // What similar work pays nearby. This is the number behind the fair-pay line:
   // same category, same area, every pay unit converted to an hourly rate first.
+  // The shift itself is left out, so it is only ever compared with the others.
   const [benchmark] = await query(
     `WITH peers AS (
        SELECT ${HOURLY_RATE_SQL} AS rate
          FROM shifts s
-        WHERE s."categoryId" = (SELECT "categoryId" FROM shifts WHERE id = $1)
+        WHERE s.id <> $1
+          AND s."categoryId" = (SELECT "categoryId" FROM shifts WHERE id = $1)
           AND s.area = (SELECT area FROM shifts WHERE id = $1)
           AND s.status IN ('OPEN', 'FILLED')
      )
@@ -47,7 +49,7 @@ export default handler(async (req, res) => {
   );
 
   const verdict =
-    !benchmark || benchmark.compared_with < 2 || benchmark.median == null
+    !benchmark || benchmark.compared_with < 1 || benchmark.median == null
       ? null
       : shift.hourly_rate >= benchmark.median
         ? 'at or above the usual rate'

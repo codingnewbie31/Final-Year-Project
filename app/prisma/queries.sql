@@ -47,7 +47,7 @@ SELECT round(this.rate)                                              AS this_shi
        CASE WHEN this.rate >= percentile_cont(0.5) WITHIN GROUP (ORDER BY peer.rate)
             THEN 'at or above the usual rate' ELSE 'below the usual rate' END AS verdict
 FROM hourly this
-JOIN hourly peer ON peer."categoryId" = this."categoryId" AND peer.area = this.area
+JOIN hourly peer ON peer."categoryId" = this."categoryId" AND peer.area = this.area AND peer.id <> this.id
 WHERE this.id = 'sh_waiter'
 GROUP BY this.rate;
 

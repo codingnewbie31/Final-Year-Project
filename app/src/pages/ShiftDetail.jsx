@@ -38,10 +38,12 @@ export default function ShiftDetail() {
   const { shift, skills, benchmark, verdict } = data;
   const urgent = shift.isUrgent ? urgentLabel(shift.startsAt) : null;
 
-  // Where this shift's rate sits inside the local range, as a percentage.
+  // Where this shift's rate sits against the others nearby, as a percentage.
+  // With a single rate to compare to there is no range, only above, below or equal.
   const spread = benchmark && benchmark.high > benchmark.low
     ? Math.min(100, Math.max(0, ((shift.hourly_rate - benchmark.low) / (benchmark.high - benchmark.low)) * 100))
-    : 50;
+    : 50 + 50 * Math.sign(shift.hourly_rate - (benchmark?.low ?? shift.hourly_rate));
+  const others = benchmark && `${benchmark.compared_with} similar shift${benchmark.compared_with === 1 ? '' : 's'}`;
 
   return (
     <main className="band">
@@ -117,19 +119,22 @@ export default function ShiftDetail() {
               <div className="bench">
                 <div className="bench-head">
                   <span>{shift.category} in {shift.area} usually pays</span>
-                  <b>{money(benchmark.low)} to {money(benchmark.high)}</b>
+                  <b>
+                    {money(benchmark.low)}
+                    {benchmark.high > benchmark.low && ` to ${money(benchmark.high)}`}
+                  </b>
                 </div>
                 <div
                   className="bench-track"
                   role="img"
-                  aria-label={`This shift pays about ${money(shift.hourly_rate)} an hour, ${verdict}, compared with ${benchmark.compared_with} similar shifts.`}
+                  aria-label={`This shift pays about ${money(shift.hourly_rate)} an hour, ${verdict}, compared with ${others}.`}
                 >
                   <span className="bench-range" style={{ left: '0%', right: '0%' }} />
                   <span className="bench-dot" style={{ left: `${spread}%` }} />
                 </div>
                 <p>
                   This shift works out at <b>{money(shift.hourly_rate)} an hour</b>, {verdict},
-                  next to {benchmark.compared_with} similar shifts nearby.
+                  next to {others} nearby.
                 </p>
               </div>
             )}
