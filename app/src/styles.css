@@ -135,7 +135,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .card h3 { font-family: var(--body); font-size: 20px; font-weight: 700; line-height: 1.22; letter-spacing: 0; }
 .where { font-size: 14.5px; color: var(--muted); }
 .pay { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; }
-.pay b { font-family: var(--display); font-size: 36px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.pay b { font-family: var(--display); font-size: 36px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
 .pay span { font-size: 14px; color: var(--muted); }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
 .when { font-size: 14px; font-weight: 600; }
