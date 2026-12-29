@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Haazir v2 \u2014 part-time shift work in Peshawar, with the pay shown upfront",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "concurrently -n api,web -c magenta,cyan \"node dev-server.js\" \"vite\"",
     "dev:api": "node dev-server.js",
