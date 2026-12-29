@@ -77,8 +77,8 @@ model User {
   avatarUrl    String?
   isActive     Boolean @default(true)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   seekerProfile SeekerProfile?
   business      Business?
@@ -107,8 +107,8 @@ model SeekerProfile {
   skills       SeekerSkill[]
   availability AvailabilitySlot[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   @@index([city, area])
   @@map("seeker_profiles")
@@ -127,8 +127,8 @@ model Business {
 
   shifts Shift[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   @@index([city, area])
   @@map("businesses")
@@ -220,8 +220,8 @@ model Shift {
   /// Only for WEEKLY and MONTHLY pay, so an hourly rate can be worked out.
   hoursPerWeek Int?
 
-  startsAt DateTime
-  endsAt   DateTime
+  startsAt DateTime @db.Timestamptz(3)
+  endsAt   DateTime @db.Timestamptz(3)
 
   isUrgent Boolean     @default(false)
   status   ShiftStatus @default(OPEN)
@@ -230,8 +230,8 @@ model Shift {
   savedBy      SavedShift[]
   skills       ShiftSkill[]
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
 
   @@index([status, startsAt])
   @@index([city, area, status])
@@ -253,9 +253,9 @@ model Application {
   /// not rewrite history for the employer.
   resumeUrlSnapshot String?
 
-  decidedAt DateTime?
-  createdAt DateTime  @default(now())
-  updatedAt DateTime  @updatedAt
+  decidedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime  @updatedAt @db.Timestamptz(3)
 
   /// One application per person per shift. In v1 nothing stopped a double
   /// submission; here the database refuses it.
@@ -271,7 +271,7 @@ model SavedShift {
   shiftId String
   shift   Shift  @relation(fields: [shiftId], references: [id], onDelete: Cascade)
 
-  createdAt DateTime @default(now())
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
 
   @@id([userId, shiftId])
   @@index([userId, createdAt])
@@ -292,9 +292,9 @@ model RefreshToken {
   userAgent String?
   ip        String?
 
-  expiresAt DateTime
-  revokedAt DateTime?
-  createdAt DateTime  @default(now())
+  expiresAt DateTime @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
 
   @@index([userId, revokedAt])
   @@map("refresh_tokens")
