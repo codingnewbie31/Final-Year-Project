@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Haazir v2 — part-time shift work in Peshawar, with the pay shown upfront",
+  "description": "Haazir v2 \u2014 part-time shift work in Peshawar, with the pay shown upfront",
   "scripts": {
     "dev": "concurrently -n api,web -c magenta,cyan \"node dev-server.js\" \"vite\"",
     "dev:api": "node dev-server.js",
@@ -11,9 +11,9 @@
     "preview": "vite preview",
     "db:deploy": "prisma migrate deploy",
     "db:migrate": "prisma migrate dev",
-    "db:seed": "psql \"$DIRECT_URL\" -f prisma/seed.sql",
-    "db:checks": "psql \"$DIRECT_URL\" -f prisma/checks.sql",
-    "db:queries": "psql \"$DIRECT_URL\" -f prisma/queries.sql"
+    "db:seed": "prisma db execute --file prisma/seed.sql --schema prisma/schema.prisma",
+    "db:checks": "prisma db execute --file prisma/checks.sql --schema prisma/schema.prisma",
+    "db:queries": "prisma db execute --file prisma/queries.sql --schema prisma/schema.prisma"
   },
   "dependencies": {
     "pg": "8.13.1",
