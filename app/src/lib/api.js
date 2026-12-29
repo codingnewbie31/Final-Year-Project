@@ -18,14 +18,24 @@ export const money = (n, currency = 'PKR') =>
 
 export const payUnit = (unit) => UNIT[unit] ?? '';
 
-/** "Sat 6:00 PM to 11:00 PM", or with the date when it is not today. */
-export function whenLabel(startsAt, endsAt) {
+// Shift work happens in one place, so its times are shown as the clock reads
+// there, wherever the visitor is. Every city in Pakistan shares this zone. When
+// Haazir lists shifts in another country, the zone should come from the shift.
+const JOB_ZONE = { id: 'Asia/Karachi', name: 'PKT' };
+
+/** "Today, 6 PM to 11:30 PM", naming the zone only for visitors whose clock differs. */
+export function whenLabel(startsAt, endsAt, zone = JOB_ZONE) {
   const s = new Date(startsAt);
   const e = new Date(endsAt);
-  const time = (d) => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-  const today = new Date().toDateString() === s.toDateString();
-  const day = today ? 'Today' : s.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  return `${day}, ${time(s)} to ${time(e)}`;
+  const time = (d, timeZone) =>
+    d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone })
+      .replace(':00', '')
+      .replace(/\s/, '\u00a0');
+  const date = (d) =>
+    d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone.id });
+  const day = date(new Date()) === date(s) ? 'Today' : date(s);
+  const elsewhere = time(s, zone.id) !== time(s);
+  return `${day}, ${time(s, zone.id)} to ${time(e, zone.id)}${elsewhere ? ` ${zone.name}` : ''}`;
 }
 
 /**

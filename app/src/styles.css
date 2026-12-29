@@ -139,6 +139,7 @@ button { font: inherit; cursor: pointer; color: inherit; }
 .pay span { font-size: 14px; color: var(--muted); }
 .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: auto; padding-top: 14px; }
 .when { font-size: 14px; font-weight: 600; }
+.card-foot .btn { flex: none; white-space: nowrap; }
 
 /* ---------- steps ---------- */
 .steps ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 34px; counter-reset: s; }
